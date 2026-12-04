@@ -1,0 +1,6 @@
+{
+  "/api": { "target": "https://localhost:7180", "secure": false, "changeOrigin": false },
+  "/auth": { "target": "https://localhost:7180", "secure": false, "changeOrigin": false },
+  "/health": { "target": "https://localhost:7180", "secure": false, "changeOrigin": false },
+  "/openapi": { "target": "https://localhost:7180", "secure": false, "changeOrigin": false }
+}

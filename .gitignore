@@ -1,0 +1,26 @@
+# .NET
+bin/
+obj/
+*.user
+*.suo
+.vs/
+TestResults/
+*.trx
+# Local runtime data (attachments, file-drop mailbox, logs) - never commit
+App_Data/
+.car-data/
+# Secrets - never commit
+appsettings.*.local.json
+*.pfx
+.env
+secrets.json
+# Node / Angular
+node_modules/
+client/car-web/dist/
+client/car-web/.angular/
+client/car-web/test-results/
+client/car-web/playwright-report/
+# IDE
+.idea/
+.vscode/*
+!.vscode/extensions.json

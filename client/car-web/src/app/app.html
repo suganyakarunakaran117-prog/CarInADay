@@ -1,0 +1,21 @@
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="topbar">
+  <span class="brand">CAR · Corrective Action Requests</span>
+  @if (auth.hasCarRole()) {
+    <nav aria-label="Main">
+      <a routerLink="/dashboard" routerLinkActive="active" ariaCurrentWhenActive="page">Dashboard</a>
+      <a routerLink="/cars" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }" ariaCurrentWhenActive="page">CARs</a>
+      @if (auth.isInitiator()) { <a routerLink="/cars/new" routerLinkActive="active" ariaCurrentWhenActive="page">Raise a CAR</a> }
+    </nav>
+  }
+  @if (auth.user(); as u) {
+    <div class="user">
+      <span>{{ u.displayName }} <span class="muted">({{ u.roles.join(', ') || 'no CAR role' }})</span></span>
+      <button type="button" class="secondary" (click)="logout()">Sign out</button>
+    </div>
+  }
+</header>
+<main id="main" tabindex="-1">
+  <router-outlet />
+</main>
+<footer class="footer muted">Synthetic data only · local developer build</footer>

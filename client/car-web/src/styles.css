@@ -1,0 +1,72 @@
+/* Simple, professional manufacturing-quality UI. Contrast meets WCAG AA; status is always text, colour is an extra cue. */
+:root {
+  --bg: #f4f6f8; --fg: #1a2330; --muted: #536170; --card: #fff; --line: #d5dbe1;
+  --primary: #0b5cad; --primary-fg: #fff; --danger: #a4161a; --warn: #8a4b00; --focus: #ffbf47;
+  font-family: "Segoe UI", system-ui, -apple-system, Arial, sans-serif; font-size: 16px; color: var(--fg); background: var(--bg);
+}
+* { box-sizing: border-box; }
+body { margin: 0; line-height: 1.45; }
+main { max-width: 1280px; margin: 0 auto; padding: 1rem 1.25rem 3rem; }
+h1 { font-size: 1.6rem; margin: .5rem 0 1rem; } h2 { font-size: 1.15rem; margin: 0 0 .75rem; }
+a { color: var(--primary); }
+:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+.skip-link { position: absolute; left: -999px; } .skip-link:focus { left: 1rem; top: .5rem; background: #fff; padding: .5rem; z-index: 10; }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.muted { color: var(--muted); }
+.topbar { display: flex; flex-wrap: wrap; gap: 1rem; align-items: center; background: #13263b; color: #fff; padding: .6rem 1.25rem; }
+.topbar .brand { font-weight: 700; }
+.topbar nav { display: flex; gap: .25rem; flex: 1; }
+.topbar nav a { color: #fff; text-decoration: none; padding: .4rem .7rem; border-radius: 4px; }
+.topbar nav a.active, .topbar nav a:hover { background: #2a4561; }
+.topbar .user { display: flex; gap: .75rem; align-items: center; } .topbar .user .muted { color: #c6d1dc; }
+.footer { text-align: center; padding: 1rem; font-size: .85rem; }
+.card { background: var(--card); border: 1px solid var(--line); border-radius: 8px; padding: 1rem 1.25rem; margin-bottom: 1rem; }
+.card.narrow { max-width: 440px; margin: 3rem auto; }
+.grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 1rem; }
+.page-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 1rem; flex-wrap: wrap; }
+label { display: block; font-weight: 600; margin: .6rem 0 .25rem; }
+input, select, textarea { width: 100%; padding: .5rem .6rem; border: 1px solid #8796a5; border-radius: 4px; font: inherit; background: #fff; }
+input[aria-invalid="true"], select[aria-invalid="true"], textarea[aria-invalid="true"] { border: 2px solid var(--danger); }
+.field-error { color: var(--danger); font-size: .9rem; }
+.checkbox { display: flex; align-items: center; gap: .4rem; } .checkbox input { width: auto; } .checkbox label { margin: 0; }
+button, .button { display: inline-block; padding: .55rem 1rem; border-radius: 4px; border: 1px solid var(--primary); background: var(--primary);
+  color: var(--primary-fg); font: inherit; font-weight: 600; cursor: pointer; text-decoration: none; min-height: 44px; }
+button.secondary, .button.secondary { background: #fff; color: var(--primary); }
+button.danger { background: var(--danger); border-color: var(--danger); color: #fff; }
+button.link { background: none; border: none; padding: 0; min-height: auto; text-decoration: underline; color: var(--primary); }
+button.link.danger { color: var(--danger); }
+button:disabled { opacity: .55; cursor: not-allowed; }
+.actions { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: 1rem; }
+.filters { display: flex; flex-wrap: wrap; gap: .75rem; align-items: flex-end; background: var(--card); border: 1px solid var(--line); border-radius: 8px; padding: .75rem 1rem; margin-bottom: 1rem; }
+.filters > div { min-width: 160px; } .filters label { margin-top: 0; }
+table.data { width: 100%; border-collapse: collapse; background: var(--card); }
+table.data th, table.data td { text-align: left; padding: .5rem .6rem; border-bottom: 1px solid var(--line); vertical-align: top; }
+table.data thead th { background: #e9eef3; }
+.pager { display: flex; gap: 1rem; align-items: center; justify-content: center; margin: 1rem 0; }
+.badge { display: inline-block; padding: .1rem .5rem; border-radius: 999px; font-size: .85rem; font-weight: 600; border: 1px solid #8796a5; background: #eef2f6; margin-right: .25rem; }
+.badge[data-status="Closed"] { background: #e3f4e8; border-color: #2e7d4f; }
+.badge[data-status="Cancelled"] { background: #eceff1; border-style: dashed; }
+.badge[data-status="Verification"] { background: #e8f0fb; border-color: #0b5cad; }
+.badge.severity[data-severity="Critical"] { background: #fde8e8; border-color: var(--danger); }
+.badge.severity[data-severity="High"] { background: #fff1e0; border-color: var(--warn); }
+.badge.overdue { background: #fde8e8; border-color: var(--danger); color: var(--danger); }
+.badge.overdue::before { content: "⚠ "; }
+.alert { border: 2px solid var(--danger); background: #fdf0f0; padding: .75rem 1rem; border-radius: 6px; margin: .5rem 0 1rem; }
+.alert ul { margin: .4rem 0 0; }
+.notice { border-left: 4px solid #2e7d4f; background: #edf7f0; padding: .5rem .75rem; }
+.tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 1rem; margin-bottom: 1rem; }
+.tile { display: flex; flex-direction: column; background: var(--card); border: 1px solid var(--line); border-radius: 8px; padding: 1rem; text-decoration: none; color: var(--fg); }
+.tile.warn { border-left: 6px solid var(--danger); }
+.tile-value { font-size: 2rem; font-weight: 700; }
+table.bars { width: 100%; border-collapse: collapse; } table.bars th { text-align: left; font-weight: 500; width: 40%; padding: .3rem 0; }
+.bar-cell { width: 50%; } .bar { display: block; height: 14px; background: var(--primary); border-radius: 3px; min-width: 2px; }
+.bar[data-severity="Critical"] { background: var(--danger); } .bar[data-severity="High"] { background: var(--warn); }
+td.num { text-align: right; font-variant-numeric: tabular-nums; width: 10%; }
+dl.details { display: grid; grid-template-columns: max-content 1fr; gap: .35rem 1rem; margin: 0; } dl.details dt { font-weight: 600; } dl.details dd { margin: 0; }
+.pre { white-space: pre-wrap; }
+progress { width: 100%; height: 1rem; }
+dialog { border: 1px solid var(--line); border-radius: 8px; padding: 1.25rem; max-width: 520px; width: 90vw; }
+dialog::backdrop { background: rgb(0 0 0 / .4); }
+ol.timeline { list-style: none; padding: 0; margin: 0; } ol.timeline li { border-left: 3px solid var(--line); padding: .25rem 0 .75rem .9rem; }
+ol.timeline .when { font-size: .85rem; color: var(--muted); } ol.timeline .what { font-weight: 600; }
+ol.timeline .diff, ol.timeline .comment { white-space: pre-wrap; font-size: .95rem; } .diff .old { text-decoration: line-through; color: var(--muted); }

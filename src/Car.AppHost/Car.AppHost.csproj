@@ -1,0 +1,9 @@
+<Project Sdk="Aspire.AppHost.Sdk/13.6.5">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <UserSecretsId>car-in-a-day-apphost-2b7d4a91</UserSecretsId>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\Car.Api\Car.Api.csproj" />
+  </ItemGroup>
+</Project>

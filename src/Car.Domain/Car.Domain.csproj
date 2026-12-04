@@ -1,0 +1,6 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- Domain: no framework, EF Core or infrastructure dependencies (architecture guideline 1.2). -->
+  <PropertyGroup>
+    <RootNamespace>Car.Domain</RootNamespace>
+  </PropertyGroup>
+</Project>

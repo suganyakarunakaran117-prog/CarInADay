@@ -1,0 +1,10 @@
+{
+  "profiles": {
+    "Car.SeedImport": {
+      "commandName": "Project",
+      "environmentVariables": {
+        "DOTNET_ENVIRONMENT": "Development"
+      }
+    }
+  }
+}
